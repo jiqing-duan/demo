@@ -1,0 +1,39 @@
+spring:
+  kafka:
+    # Kafka集群地址
+    bootstrap-servers: localhost:9092
+
+    # 生产者配置
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+      batch-size: 16384
+      buffer-memory: 33554432
+      properties:
+        linger.ms: 1
+
+    # 消费者配置
+    consumer:
+      group-id: my-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.value.default.type: com.example.dto.MessageDTO
+
+    # 监听器配置
+    listener:
+      ack-mode: manual_immediate  # 手动提交offset
+  application:
+    name: demo
+
+# 自定义配置
+app:
+  kafka:
+    topics:
+      user-topic: user-topic
+      order-topic: order-topic
+      notification-topic: notification-topic
