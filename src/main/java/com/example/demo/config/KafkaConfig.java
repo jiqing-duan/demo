@@ -14,6 +14,7 @@ public class KafkaConfig {
     @Value("${app.kafka.topics.order-topic}")
     private String orderTopic;
 
+
     @Value("${app.kafka.topics.notification-topic}")
     private String notificationTopic;
 
